@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermaCheck AI - Hệ thống Chẩn đoán Da liễu thông minh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Features Section */
+        .features {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Documentation Section */
+        .documentation {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .doc-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .doc-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .doc-section h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .doc-section h4 {
+            color: var(--dark);
+            font-size: 1.3rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .doc-section ul, .doc-section ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .doc-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .code-block {
+            background: var(--dark);
+            color: #a8dadc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: #d1fae5;
+            border-left: 4px solid var(--success);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card, .doc-section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🏥 DermaCheck AI</div>
+            <ul class="nav-links">
+                <li><a href="#home">Trang chủ</a></li>
+                <li><a href="#features">Tính năng</a></li>
+                <li><a href="#docs">Hướng dẫn</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>🩺 DermaCheck AI</h1>
+            <p>Hệ thống chẩn đoán bệnh da liễu thông minh với công nghệ AI tiên tiến</p>
+            <div class="cta-buttons">
+                <a href="#docs" class="btn btn-primary">Bắt đầu ngay</a>
+                <a href="#features" class="btn btn-secondary">Tìm hiểu thêm</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">✨ Tính năng nổi bật</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📷</div>
+                    <h3>Phân tích ảnh AI</h3>
+                    <p>Công nghệ Deep Learning phân tích hình ảnh da liễu với độ chính xác cao, hỗ trợ 7+ loại bệnh phổ biến.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Chatbot tư vấn</h3>
+                    <p>Trợ lý AI thông minh tư vấn về triệu chứng, cách phòng ngừa và khuyến nghị điều trị phù hợp.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔬</div>
+                    <h3>Độ chính xác cao</h3>
+                    <p>Đạt 95.8% độ chính xác nhờ mô hình ConvNeXt V2 được huấn luyện trên hàng nghìn mẫu dữ liệu y tế.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Nhanh chóng</h3>
+                    <p>Kết quả phân tích trong vòng 2-3 giây, hỗ trợ xử lý real-time cho trải nghiệm tốt nhất.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Bảo mật</h3>
+                    <p>Dữ liệu người dùng được mã hóa và bảo vệ theo tiêu chuẩn GDPR, đảm bảo quyền riêng tư tuyệt đối.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Đa nền tảng</h3>
+                    <p>Giao diện responsive hoạt động mượt mà trên mọi thiết bị: desktop, tablet, và smartphone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <h2>📊 Thống kê hệ thống</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>95.8%</h3>
+                    <p>Độ chính xác AI</p>
+                </div>
+                <div class="stat-item">
+                    <h3>7+</h3>
+                    <p>Loại bệnh hỗ trợ</p>
+                </div>
+                <div class="stat-item">
+                    <h3>2-3s</h3>
+                    <p>Thời gian phân tích</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Hoạt động liên tục</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation Section -->
+    <section id="docs" class="documentation">
+        <div class="container">
+            <h2 class="section-title">📚 Hướng dẫn sử dụng</h2>
+            <div class="doc-content">
+                
+                <!-- Quick Start -->
+                <div class="doc-section">
+                    <h3>🚀 Bắt đầu nhanh</h3>
+                    <h4>1. Cài đặt hệ thống</h4>
+                    <p><strong>Yêu cầu:</strong></p>
+                    <ul>
+                        <li>PHP >= 8.1</li>
+                        <li>Python >= 3.10</li>
+                        <li>Composer</li>
+                        <li>MySQL hoặc SQLite</li>
+                    </ul>
+                    
+                    <h4>2. Clone Repository</h4>
+                    <div class="code-block">git clone https://github.com/Linh220905/DermaCheckAI.git
+cd DermaCheckAI</div>
+
+                    <h4>3. Cài đặt Laravel (Frontend)</h4>
+                    <div class="code-block">cd DermaAI
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan serve</div>
+
+                    <h4>4. Cài đặt API (Backend AI)</h4>
+                    <div class="code-block">cd ../API
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver 0.0.0.0:8001</div>
+
+                    <div class="success-box">
+                        <strong>✅ Thành công!</strong> Hệ thống đã sẵn sàng tại:
+                        <ul>
+                            <li>Frontend: http://localhost:8000</li>
+                            <li>API Backend: http://localhost:8001</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Features Guide -->
+                <div class="doc-section">
+                    <h3>🎯 Hướng dẫn tính năng</h3>
+                    
+                    <h4>📷 Chẩn đoán bằng ảnh</h4>
+                    <ol>
+                        <li>Truy cập Dashboard → nhấn "Tải ảnh phân tích"</li>
+                        <li>Chọn ảnh vùng da cần kiểm tra (JPG, PNG, BMP, TIFF)</li>
+                        <li>Hệ thống sẽ phân tích và trả về:
+                            <ul>
+                                <li>Chẩn đoán chính với độ tin cậy</li>
+                                <li>Chẩn đoán phụ (nếu có)</li>
+                                <li>Khuyến nghị tiếp theo</li>
+                            </ul>
+                        </li>
+                        <li>Nhấn "Bắt đầu hỏi đáp" để tìm hiểu thêm</li>
+                    </ol>
+
+                    <div class="info-box">
+                        <strong>💡 Mẹo:</strong> Để có kết quả tốt nhất, chụp ảnh trong điều kiện ánh sáng tốt, tập trung vào vùng da bị ảnh hưởng.
+                    </div>
+
+                    <h4>💬 Chatbot tư vấn</h4>
+                    <ol>
+                        <li>Nhấn "Mở chatbot" trên Dashboard</li>
+                        <li>Mô tả triệu chứng của bạn (ngứa, đỏ, mẩn đỏ, v.v.)</li>
+                        <li>Chatbot sẽ:
+                            <ul>
+                                <li>Phân tích triệu chứng</li>
+                                <li>Đưa ra các bệnh nghi ngờ</li>
+                                <li>So sánh với danh sách triệu chứng chuẩn</li>
+                                <li>Khuyến nghị phòng ngừa và khi nào cần khám bác sĩ</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <div class="warning-box">
+                        <strong>⚠️ Lưu ý:</strong> Kết quả chỉ mang tính tham khảo. Hãy đi khám bác sĩ chuyên khoa để được chẩn đoán chính xác.
+                    </div>
+
+                    <h4>📝 Lịch sử Chat</h4>
+                    <ul>
+                        <li>Truy cập "Lịch sử Chat" để xem các cuộc trò chuyện trước</li>
+                        <li>Xem chi tiết phiên chat để theo dõi lại tư vấn</li>
+                        <li>Xóa lịch sử nếu cần</li>
+                    </ul>
+                </div>
+
+                <!-- API Documentation -->
+                <div class="doc-section">
+                    <h3>🔌 Tài liệu API</h3>
+                    
+                    <h4>1. Predict Disease (Chẩn đoán từ ảnh)</h4>
+                    <div class="code-block">POST http://localhost:8001/api/predict/
+Content-Type: multipart/form-data
+
+Body:
+  image: [file]
+
+Response:
+{
+  "prediction_id": 123,
+  "prediction_1": "Mè đay",
+  "confidence_1": 0.89,
+  "prediction_2": "Vảy nến",
+  "confidence_2": 0.65,
+  "message": "Phân tích thành công"
+}</div>
+
+                    <h4>2. Consult Start (Bắt đầu tư vấn)</h4>
+                    <div class="code-block">POST http://localhost:8001/api/consult/start/
+Content-Type: application/json
+
+Body:
+{
+  "prediction_id": 123,
+  "top_diagnosis": "Mè đay",
+  "final_probabilities": {"Mè đay": 0.89}
+}
+
+Response:
+{
+  "session_id": 90
+}</div>
+
+                    <h4>3. Consult Message (Gửi tin nhắn)</h4>
+                    <div class="code-block">POST http://localhost:8001/api/consult/message/
+Content-Type: application/json
+
+Body:
+{
+  "session_id": 90,
+  "message": "Tôi bị ngứa nhiều, có mẩn đỏ"
+}
+
+Response:
+{
+  "session_id": 90,
+  "reply": "Dựa trên triệu chứng...",
+  "intent": "disease",
+  "detected_disease": "Mè đay",
+  "matched_symptoms": ["ngứa", "mẩn đỏ"],
+  "candidate_list": ["Lupus", "Nấm da"]
+}</div>
+                </div>
+
+                <!-- Configuration -->
+                <div class="doc-section">
+                    <h3>⚙️ Cấu hình hệ thống</h3>
+                    
+                    <h4>Laravel (.env)</h4>
+                    <div class="code-block">APP_NAME="DermaCheck AI"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=derma_db
+DB_USERNAME=root
+DB_PASSWORD=
+
+DERMA_API_URL=http://localhost:8001/api</div>
+
+                    <h4>Django API (.env hoặc settings.py)</h4>
+                    <div class="code-block"># LLM Configuration
+LLM_API_URL=http://your-qqwen-endpoint/api/v1/chat/completions
+LLM_MODEL_NAME=Qwen2.5-14B-Instruct
+LLM_API_KEY=your-api-key
+
+# Fallback Gemini
+GEMINI_API_KEY=your-gemini-key
+
+# Database
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}</div>
+                </div>
+
+                <!-- Security & Deployment -->
+                <div class="doc-section">
+                    <h3>🔐 Bảo mật & Triển khai</h3>
+                    
+                    <h4>Demo với ngrok (Development)</h4>
+                    <div class="code-block"># Terminal 1: Laravel
+cd DermaAI
+php artisan serve
+
+# Terminal 2: Django API
+cd API
+python manage.py runserver 0.0.0.0:8001
+
+# Terminal 3: ngrok
+ngrok http 8000</div>
+
+                    <div class="warning-box">
+                        <strong>⚠️ Bảo mật khi dùng ngrok:</strong>
+                        <ul>
+                            <li>Đặt <code>APP_DEBUG=false</code> trong .env</li>
+                            <li>Bật HTTP Basic Auth trên ngrok dashboard</li>
+                            <li>Sử dụng database test, không chứa dữ liệu thật</li>
+                            <li>Đóng tunnel ngay sau khi demo xong</li>
+                            <li>Giới hạn thời gian public (chỉ khi cần)</li>
+                            <li>Không commit API keys vào Git</li>
+                        </ul>
+                    </div>
+
+                    <h4>Production Deployment (Railway)</h4>
+                    <p>Hệ thống đã chuẩn bị sẵn các file deploy cho Railway:</p>
+                    <ul>
+                        <li><code>Procfile</code> - định nghĩa web và worker processes</li>
+                        <li><code>nixpacks.toml</code> - cấu hình build</li>
+                        <li><code>deploy.sh</code> - script khởi động</li>
+                        <li><code>.env.railway</code> - template biến môi trường</li>
+                    </ul>
+
+                    <div class="code-block"># Push lên GitHub
+git add .
+git commit -m "Deploy to Railway"
+git push origin main
+
+# Railway sẽ tự động build và deploy</div>
+
+                    <div class="info-box">
+                        <strong>💡 Xem thêm:</strong> Chi tiết trong file <code>RAILWAY_SETUP.md</code> và <code>DEPLOYMENT.md</code>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting -->
+                <div class="doc-section">
+                    <h3>🛠️ Xử lý sự cố</h3>
+                    
+                    <h4>❌ Lỗi kết nối database</h4>
+                    <div class="code-block"># Kiểm tra MySQL đang chạy
+Get-Service *mysql*
+
+# Start MySQL service
+Start-Service MySQL80
+
+# Hoặc dùng SQLite (dev)
+# Sửa .env: DB_CONNECTION=sqlite
+php artisan migrate</div>
+
+                    <h4>❌ Lỗi 500 khi đăng nhập</h4>
+                    <ul>
+                        <li>Kiểm tra DB connection trong .env</li>
+                        <li>Chạy migration: <code>php artisan migrate</code></li>
+                        <li>Clear cache: <code>php artisan config:clear && php artisan cache:clear</code></li>
+                        <li>Kiểm tra log: <code>storage/logs/laravel.log</code></li>
+                    </ul>
+
+                    <h4>❌ Model AI không tải được</h4>
+                    <ul>
+                        <li>Đảm bảo file <code>best.pt</code> và <code>convnextv2_skin.pth</code> tồn tại trong <code>API/</code></li>
+                        <li>Kiểm tra Python dependencies: <code>pip install -r requirements.txt</code></li>
+                        <li>Xem logs: <code>tail -f API/derma_api.log</code></li>
+                        <li>Thử tải lại model (kiểm tra quyền file)</li>
+                    </ul>
+
+                    <h4>❌ View cache issues</h4>
+                    <div class="code-block">php artisan view:clear
+php artisan route:clear
+php artisan config:clear
+php artisan cache:clear</div>
+
+                    <h4>❌ CORS errors khi gọi API</h4>
+                    <ul>
+                        <li>Kiểm tra <code>DERMA_API_URL</code> trong Laravel .env</li>
+                        <li>Đảm bảo Django API đang chạy</li>
+                        <li>Kiểm tra CORS settings trong Django <code>settings.py</code></li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong>💡 Tip:</strong> Bật debug mode (<code>APP_DEBUG=true</code>) khi development để xem chi tiết lỗi.
+                    </div>
+                </div>
+
+                <!-- Supported Diseases -->
+                <div class="doc-section">
+                    <h3>🩺 Các bệnh được hỗ trợ</h3>
+                    <ol>
+                        <li><strong>Lupus (Ban đỏ hệ thống)</strong>
+                            <ul>
+                                <li>Ban đỏ hình cánh bướm trên mặt</li>
+                                <li>Nhạy cảm với ánh nắng mặt trời</li>
+                                <li>Đau khớp, mệt mỏi</li>
+                            </ul>
+                        </li>
+                        <li><strong>Nấm da</strong>
+                            <ul>
+                                <li>Tổn thương hình tròn, ranh giới rõ</li>
+                                <li>Ngứa, tăng khi nóng ẩm</li>
+                                <li>Vảy trắng hoặc đỏ</li>
+                            </ul>
+                        </li>
+                        <li><strong>Ghẻ (Scabies)</strong>
+                            <ul>
+                                <li>Ngứa dữ dội, đặc biệt về đêm</li>
+                                <li>Đường hầm nhỏ dưới da</li>
+                                <li>Phát ban ở kẽ ngón, cổ tay</li>
+                            </ul>
+                        </li>
+                        <li><strong>Mè đay (Urticaria)</strong>
+                            <ul>
+                                <li>Mảng đỏ nổi lên nhanh</li>
+                                <li>Ngứa, nóng rát</li>
+                                <li>Có thể do dị ứng hoặc stress</li>
+                            </ul>
+                        </li>
+                        <li><strong>Zona (Herpes Zoster)</strong>
+                            <ul>
+                                <li>Đau, rát theo dải dây thần kinh</li>
+                                <li>Mụn nước xuất hiện sau vài ngày</li>
+                                <li>Thường ở một bên thân mình</li>
+                            </ul>
+                        </li>
+                        <li><strong>HIV (biểu hiện da liễu)</strong>
+                            <ul>
+                                <li>Tổn thương da sinh dục</li>
+                                <li>Sụt cân, sốt kéo dài</li>
+                                <li>Nhiễm trùng cơ hội</li>
+                            </ul>
+                        </li>
+                        <li><strong>Vảy nến (Psoriasis)</strong>
+                            <ul>
+                                <li>Mảng đỏ phủ vảy trắng bạc</li>
+                                <li>Khô, nứt, chảy máu</li>
+                                <li>Thường ở khuỷu tay, đầu gối, da đầu</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <div class="warning-box">
+                        <strong>⚠️ Miễn trừ trách nhiệm:</strong>
+                        <p>DermaCheck AI là công cụ hỗ trợ tham khảo, KHÔNG thay thế chẩn đoán y tế chuyên nghiệp. 
+                        Luôn tham khảo ý kiến bác sĩ da liễu để được chẩn đoán và điều trị chính xác.</p>
+                    </div>
+                </div>
+
+                <!-- Tech Stack -->
+                <div class="doc-section">
+                    <h3>🔧 Công nghệ sử dụng</h3>
+                    
+                    <h4>Frontend</h4>
+                    <ul>
+                        <li><strong>Laravel 11</strong> - PHP framework</li>
+                        <li><strong>Blade Templates</strong> - templating engine</li>
+                        <li><strong>Bootstrap 5</strong> - responsive UI</li>
+                        <li><strong>JavaScript (Vanilla)</strong> - client interactions</li>
+                    </ul>
+
+                    <h4>Backend AI</h4>
+                    <ul>
+                        <li><strong>Django 5.1</strong> - Python web framework</li>
+                        <li><strong>Django REST Framework</strong> - API endpoints</li>
+                        <li><strong>PyTorch</strong> - deep learning framework</li>
+                        <li><strong>ConvNeXt V2</strong> - classification model</li>
+                        <li><strong>YOLOv8</strong> - object detection (lesion segmentation)</li>
+                    </ul>
+
+                    <h4>AI/LLM</h4>
+                    <ul>
+                        <li><strong>Qwen2.5-14B-Instruct</strong> - conversational AI (primary)</li>
+                        <li><strong>Google Gemini</strong> - fallback LLM</li>
+                        <li><strong>Custom prompt engineering</strong> - intent detection, disease identification</li>
+                    </ul>
+
+                    <h4>Database & Storage</h4>
+                    <ul>
+                        <li><strong>MySQL / SQLite</strong> - relational database</li>
+                        <li><strong>File storage</strong> - local media uploads</li>
+                    </ul>
+
+                    <h4>Deployment</h4>
+                    <ul>
+                        <li><strong>Railway</strong> - cloud platform</li>
+                        <li><strong>Docker</strong> (optional) - containerization</li>
+                        <li><strong>GitHub Actions</strong> - CI/CD pipeline</li>
+                        <li><strong>ngrok</strong> - local tunneling (dev/demo)</li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="doc-section">
+                    <h3 id="contact">📧 Liên hệ & Hỗ trợ</h3>
+                    <p><strong>GitHub Repository:</strong> <a href="https://github.com/Linh220905/DermaCheckAI" target="_blank">github.com/Linh220905/DermaCheckAI</a></p>
+                    <p><strong>Issues & Bug Reports:</strong> <a href="https://github.com/Linh220905/DermaCheckAI/issues" target="_blank">GitHub Issues</a></p>
+                    <p><strong>Tác giả:</strong> Linh220905</p>
+                    
+                    <div class="success-box">
+                        <strong>🎉 Cảm ơn bạn đã sử dụng DermaCheck AI!</strong><br>
+                        Nếu thấy hữu ích, hãy cho chúng tôi một ⭐ trên GitHub và chia sẻ với bạn bè.
+                    </div>
+
+                    <h4>🤝 Đóng góp</h4>
+                    <p>Chúng tôi hoan nghênh mọi đóng góp! Các cách bạn có thể giúp đỡ:</p>
+                    <ul>
+                        <li>🐛 Báo cáo bug qua GitHub Issues</li>
+                        <li>💡 Đề xuất tính năng mới</li>
+                        <li>📝 Cải thiện documentation</li>
+                        <li>🔧 Submit Pull Request</li>
+                        <li>⭐ Star repository nếu thấy hữu ích</li>
+                    </ul>
+
+                    <h4>📄 License</h4>
+                    <p>Dự án này được phát hành dưới giấy phép MIT License. Xem file <code>LICENSE</code> để biết thêm chi tiết.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 DermaCheck AI. Phát triển bởi <a href="https://github.com/Linh220905" target="_blank">Linh220905</a></p>
+            <p style="margin-top: 0.5rem;">🔬 Công nghệ: Laravel + Django REST + ConvNeXt V2 + Qwen LLM</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .doc-section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

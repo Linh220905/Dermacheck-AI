@@ -1,0 +1,76 @@
+# Root .gitignore for DermaCheckAI
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+*.env
+/.env.local
+
+# Laravel
+/DermaAI/vendor/
+/DermaAI/node_modules/
+/DermaAI/public/storage
+/DermaAI/public/build
+/DermaAI/storage/
+!/DermaAI/storage/.gitignore
+
+# Composer
+/DermaAI/.phpunit.result.cache
+
+# Python / Django
+/API/__pycache__/
+/API/*.pyc
+/API/venv/
+/API/.venv/
+/API/env/
+/API/env.bak/
+/API/db.sqlite3
+/API/db.sqlite
+/API/media/
+/API/temp/
+/API/*.log
+
+# Model weights and large ML artifacts
+**/best.pt
+**/*.pt
+**/*.pth
+**/convnextv2_*.pth
+
+# Logs and runtime files
+*.log
+logs/
+DermaAI/storage/logs/
+
+# Node / frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs and editors
+.vscode/
+.idea/
+/.vscode/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# SQLite databases
+*.sqlite3
+*.sqlite
+database/*.sqlite
+
+# Build / distribution
+dist/
+build/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp

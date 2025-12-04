@@ -1,0 +1,13 @@
+Django==4.2.7
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+torch==2.1.0
+torchvision==0.16.0
+timm==0.9.12
+Pillow==10.1.0
+matplotlib==3.8.2
+numpy==1.24.3
+requests==2.32.3
+python-dotenv==1.0.1
+openai==1.42.0
+ultralytics==8.2.0
